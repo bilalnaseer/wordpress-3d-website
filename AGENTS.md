@@ -24,6 +24,8 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor and others) working in
 | `plugin/wsp-3d-scenes/assets/css/wsp3d.css` | The whole design layer, including the motion rules |
 | `plugin/wsp-3d-scenes/assets/vendor/` | Three.js r187 subset and Lenis 1.3.30: generated, but committed |
 | `tools/` | `build-three.mjs` builds the vendor files; `package.sh` makes the release zips |
+| `tools/preview/` | Local preview of the front end without WordPress (`index.html`, plus `mobile.html` for phone views) |
+| `docs/` | README screenshots and [HANDOFF.md](docs/HANDOFF.md), which holds the session state and next steps |
 | `.github/workflows/release.yml` | Builds and publishes a release when a `v*` tag is pushed |
 
 ## Commands
@@ -35,6 +37,7 @@ npm run package           # build, then dist/wsp-3d-scenes.zip and dist/wordpres
 find plugin -name '*.php' -print0 | xargs -0 -n1 php -l
 node --check plugin/wsp-3d-scenes/assets/js/motion.js   # and the other modules
 claude plugin validate .
+python3 -m http.server 8765   # then open http://localhost:8765/tools/preview/
 ```
 
 - The Three.js build keeps only the `THREE.*` names found under `assets/js/`. If a scene starts using another Three.js class, run `npm run build`, or that class will be missing at runtime.
@@ -93,20 +96,6 @@ claude plugin validate .
 - Never add `Co-Authored-By` trailers or any AI-attribution lines to commits, pull requests, releases or repository text. This is the owner's rule.
 - `node_modules/` and `dist/` are not committed. The vendor builds under `plugin/wsp-3d-scenes/assets/vendor/` are.
 
-## Status (2026-12-09)
+## Status and next steps
 
-**Done:** everything under [Unreleased] in [CHANGELOG.md](CHANGELOG.md).
-- **On the test site:** section stacking, tilt-in, colour change, word stretch, card rise, count-up, marquee, FAQ, call to action and footer were all checked while scrolling.
-- **Locally:** the docked-button, anchor-link and focus fixes were checked.
-
-**Next, in order:**
-
-1. Rewrite `SKILL.md` (description, flow, choices) and `README.md` for the editorial design, then replace the screenshots in `docs/`. Both files still describe the earlier dark glass design. The rewrite should cover:
-   - the card ring as the default scene;
-   - the Studio, Riso, Forest and Mono presets;
-   - motion that switches on automatically with the 3D template.
-2. On the test page, give the statement paragraph `wsp3d-statement` instead of `wsp3d-measure`, then record a scroll GIF for review.
-3. Run the whole skill flow against WSP MCP 3.0.3, and update `references/troubleshooting.md`.
-4. Update the test site's WSP Site Context (AGENTS.md, CHANGELOG), which still describes the old design.
-5. Release v1.0.0 (see Releasing), then replace the test site's development copy with the release install.
-6. Decide what to do with the original `skill.md` (vibeship's `3d-web-experience`, Apache 2.0). It is kept locally and is not committed.
+See [docs/HANDOFF.md](docs/HANDOFF.md). It holds the owner's requests and decisions, the state of the test site, and the ordered next steps. Keep it current at the end of every session.

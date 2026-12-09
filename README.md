@@ -1,12 +1,12 @@
 # WordPress 3D Homepage: a free Claude skill
 
-Describe your brand once, and Claude builds a fast, accessible **3D homepage** on your WordPress site through the free [WSP MCP](https://wordpress.org/plugins/wsp-mcp-ai-agents-connector/) connector. You get a live Three.js hero, a glass design system, a restyled header and footer, Yoast SEO and the front-page setting, all built from **core blocks** with free plugins.
+Describe your brand once, and Claude builds a fast, accessible **3D homepage** on your WordPress site through the free [WSP MCP](https://wordpress.org/plugins/wsp-mcp-ai-agents-connector/) connector. You get a live Three.js hero, bold editorial sections with scroll animations, a restyled header and footer, Yoast SEO and the front-page setting, all built from **core blocks** with free plugins.
 
-![3D homepage built by the skill](docs/hero-blob.jpg)
+![Card ring hero built by the skill on a live WordPress site](docs/hero-ring.jpg)
 
-| Particle wave | Glass shapes | Light palette |
+| Sections stack as you scroll | Cards rise into place | Big finish |
 |---|---|---|
-| ![Particle wave scene](docs/scene-particles.jpg) | ![Glass shapes scene](docs/scene-shapes.jpg) | ![Pearl palette with the blob scene](docs/palette-pearl.jpg) |
+| ![The next section slides in tilted over the 3D hero](docs/scroll-stack.jpg) | ![Display heading with a doodle and four black cards](docs/cards.jpg) | ![Call to action and footer](docs/finale.jpg) |
 
 ## What it does
 

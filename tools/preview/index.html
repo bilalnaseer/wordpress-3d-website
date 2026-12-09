@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  Local preview of the WSP 3D Scenes front end, without WordPress.
+  From the repository root run:  python3 -m http.server 8765
+  then open http://localhost:8765/tools/preview/ (phones: /tools/preview/mobile.html).
+  The markup follows skills/wordpress-3d-homepage/references/sections.md; the inline <style>
+  stands in for the palette and the core block CSS that WordPress would print.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WSP 3D Scenes: local preview</title>
+<link rel="stylesheet" href="../../plugin/wsp-3d-scenes/assets/css/wsp3d.css?ver=preview">
+<style>
+:root{--wp--preset--color--wsp-ink:#0b0b0b;--wp--preset--color--wsp-paper:#fff;--wp--preset--color--wsp-a:#f26b2e;--wp--preset--color--wsp-b:#8b9285;--wp--preset--color--wsp-c:#b97f8a;--wp--preset--color--wsp-d:#8498ac}
+.has-wsp-a-background-color{background-color:var(--wp--preset--color--wsp-a)!important}
+.has-wsp-b-background-color{background-color:var(--wp--preset--color--wsp-b)!important}
+.has-wsp-c-background-color{background-color:var(--wp--preset--color--wsp-c)!important}
+.has-wsp-d-background-color{background-color:var(--wp--preset--color--wsp-d)!important}
+.has-wsp-ink-background-color{background-color:var(--wp--preset--color--wsp-ink)!important}
+.has-wsp-paper-color{color:var(--wp--preset--color--wsp-paper)!important}
+.has-wsp-ink-color{color:var(--wp--preset--color--wsp-ink)!important}
+body{margin:0;background:#fff;color:#0b0b0b;font-family:"WSP Sans",sans-serif;letter-spacing:-.02em;line-height:1.4}
+h1,h2,h3{margin:0}
+p{margin:0}
+.wp-site-blocks > * + *{margin-block-start:1.2rem}
+.is-layout-flow > * + *{margin-block-start:1.2rem}
+.is-layout-flex{display:flex;flex-wrap:wrap;gap:1.2rem}
+.is-vertical{flex-direction:column}
+.is-layout-grid{display:grid;gap:1.2rem}
+.wp-block-columns{display:flex;flex-wrap:nowrap;gap:2em}
+.wp-block-column{flex:1 1 0;min-width:0}
+@media (max-width:781px){.wp-block-columns{flex-wrap:wrap}.wp-block-column{flex-basis:100%!important}}
+.wp-block-buttons{display:flex;gap:.8rem;flex-wrap:wrap}
+.wp-block-button__link{display:inline-block;background:#0b0b0b;color:#fff;padding:.8em 1.4em;text-decoration:none}
+.wp-block-navigation{display:flex;gap:2rem;align-items:center}
+</style>
+<script>document.documentElement.classList.add("wsp3d-js");</script>
+<script type="importmap">{"imports":{"@wsp-3d-scenes/three":"../../plugin/wsp-3d-scenes/assets/vendor/three/three.module.min.js?ver=0.187.0","@wsp-3d-scenes/lenis":"../../plugin/wsp-3d-scenes/assets/vendor/lenis/lenis.min.js?ver=1.3.30"}}</script>
+<script type="module" src="../../plugin/wsp-3d-scenes/assets/js/wsp3d.js?ver=preview"></script>
+</head><body><div class="wp-site-blocks">
+
+<header class="wp-block-template-part"><div class="wp-block-group alignfull is-style-wsp3d-bar is-layout-flex" style="justify-content:space-between;align-items:center;flex-wrap:nowrap">
+ <div class="wp-block-group is-layout-flex is-vertical" style="gap:0"><p class="wp-block-site-title"><a href="#">Nebula Studio</a></p><p class="wp-block-site-tagline">Brand, web &amp; motion studio</p></div>
+ <nav class="wp-block-navigation"><a class="wp-block-navigation-item__content" href="#work">Work</a><a class="wp-block-navigation-item__content" href="#services">Services</a><a class="wp-block-navigation-item__content" href="#faq">FAQ</a><a class="wp-block-navigation-item__content" href="#contact">Contact</a></nav>
+</div></header>
+
+<main class="wp-block-group alignfull wsp3d-main"><div class="entry-content wp-block-post-content is-layout-flow">
+
+<div class="wp-block-group alignfull is-style-wsp3d-ring has-wsp-paper-color has-wsp-a-background-color has-text-color has-background is-layout-flow">
+ <p class="wsp3d-ring-labels">Brand identity / Web design / Motion / 3D worlds / Campaigns / Strategy / Packaging</p>
+ <h1 class="wp-block-heading is-style-wsp3d-display wsp3d-fit">Nebula Studio</h1>
+ <div class="wp-block-group is-layout-flex" style="justify-content:space-between;align-items:flex-end">
+  <p class="is-style-wsp3d-big">One studio.<br>Brand, web and motion. Made to be remembered. ↘</p>
+  <div class="wp-block-buttons wsp3d-dock"><div class="wp-block-button is-style-wsp3d-block"><a class="wp-block-button__link wp-element-button" href="#contact">Start a project</a></div></div>
+ </div>
+</div>
+
+<div id="work" class="wp-block-group alignfull wsp3d-section has-wsp-paper-color has-wsp-b-background-color has-text-color has-background is-layout-flow">
+ <div class="wp-block-columns is-style-wsp3d-split">
+  <div class="wp-block-column is-layout-flow"><h2 class="wp-block-heading is-style-wsp3d-display wsp3d-doodle-sparkle has-wsp-ink-color has-text-color">Hey brave brands</h2></div>
+  <div class="wp-block-column is-layout-flow">
+   <hr class="wp-block-separator has-alpha-channel-opacity is-style-wsp3d-hairline"/>
+   <p class="is-style-wsp3d-big wsp3d-measure">Being seen is the start.<br>Being remembered is the point.</p>
+   <p class="is-style-wsp3d-big wsp3d-measure">– Identities that feel alive<br>– Websites that load fast and convert<br>– Motion that people share</p>
+  </div>
+ </div>
+</div>
+
+<div class="wp-block-group alignfull wsp3d-section has-wsp-ink-color has-wsp-c-background-color has-text-color has-background is-layout-flow">
+ <h2 class="wp-block-heading is-style-wsp3d-display wsp3d-fit">The Studio</h2>
+</div>
+
+<div id="services" class="wp-block-group alignfull wsp3d-section has-wsp-paper-color has-wsp-b-background-color has-text-color has-background is-layout-flow">
+ <div class="wp-block-columns is-style-wsp3d-split">
+  <div class="wp-block-column is-layout-flow">
+   <h2 class="wp-block-heading is-style-wsp3d-display wsp3d-doodle-star has-wsp-ink-color has-text-color">Everything</h2>
+   <p class="is-style-wsp3d-big wsp3d-measure" style="margin-top:3rem">Stop juggling five agencies.<br><br>Strategy, design and build live under one roof.<br><br>One team tells the whole story.</p>
+  </div>
+  <div class="wp-block-column is-layout-flow">
+   <div class="wp-block-group wsp3d-cards wsp3d-doodle-x is-layout-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="wp-block-group is-style-wsp3d-card"><p class="wsp3d-num">1</p><h3 class="wp-block-heading">Brand identity</h3></div>
+    <div class="wp-block-group is-style-wsp3d-card"><p class="wsp3d-num">2</p><h3 class="wp-block-heading">Web design</h3></div>
+    <div class="wp-block-group is-style-wsp3d-card"><p class="wsp3d-num">3</p><h3 class="wp-block-heading">Motion &amp; 3D</h3></div>
+    <div class="wp-block-group is-style-wsp3d-card"><p class="wsp3d-num">4</p><h3 class="wp-block-heading">Campaigns</h3></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="wp-block-group alignfull wsp3d-section has-wsp-paper-color has-wsp-c-background-color has-text-color has-background is-layout-flow">
+ <hr class="wp-block-separator has-alpha-channel-opacity is-style-wsp3d-hairline"/>
+ <div class="wp-block-columns is-style-wsp3d-split">
+  <div class="wp-block-column is-layout-flow"><p class="is-style-wsp3d-big">The essential partner for<br>ambitious brands</p></div>
+  <div class="wp-block-column is-layout-flow"><p class="is-style-wsp3d-big wsp3d-statement">A small senior team with big-studio craft. Easy to brief. Easy to work with. Hard to forget.</p></div>
+ </div>
+</div>
+
+<div class="wp-block-group alignfull wsp3d-section has-wsp-ink-color has-wsp-d-background-color has-text-color has-background is-layout-flow">
+ <div class="wp-block-group wsp3d-stats is-layout-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <div class="wp-block-group"><p class="wsp3d-count">120+</p><p class="is-style-wsp3d-big">Launches</p></div>
+  <div class="wp-block-group"><p class="wsp3d-count">14</p><p class="is-style-wsp3d-big">Years</p></div>
+  <div class="wp-block-group"><p class="wsp3d-count">9</p><p class="is-style-wsp3d-big">Awards</p></div>
+  <div class="wp-block-group"><p class="wsp3d-count">3</p><p class="is-style-wsp3d-big">Continents</p></div>
+ </div>
+</div>
+
+<div id="faq" class="wp-block-group alignfull wsp3d-section has-wsp-paper-color has-wsp-b-background-color has-text-color has-background is-layout-flow">
+ <div class="wp-block-columns is-style-wsp3d-split">
+  <div class="wp-block-column is-layout-flow"><h2 class="wp-block-heading is-style-wsp3d-display has-wsp-ink-color has-text-color">FAQ</h2></div>
+  <div class="wp-block-column is-layout-flow">
+   <details class="wp-block-details is-style-wsp3d-faq"><summary>How long does a project take?</summary><p>Most brand and web projects run six to ten weeks.</p></details>
+   <details class="wp-block-details is-style-wsp3d-faq"><summary>Do you work with startups?</summary><p>Yes, from first logo to series B.</p></details>
+   <details class="wp-block-details is-style-wsp3d-faq"><summary>Where are you based?</summary><p>Remote-first, with partners in three time zones.</p></details>
+  </div>
+ </div>
+</div>
+
+<div id="contact" class="wp-block-group alignfull wsp3d-section has-wsp-paper-color has-wsp-a-background-color has-text-color has-background is-layout-flow">
+ <h2 class="wp-block-heading is-style-wsp3d-display wsp3d-fit">Let's talk</h2>
+ <div class="wp-block-group is-layout-flex" style="justify-content:space-between;align-items:flex-end">
+  <p class="is-style-wsp3d-big wsp3d-measure">Tell us what you're building. We reply within one working day.</p>
+  <div class="wp-block-buttons"><div class="wp-block-button is-style-wsp3d-block"><a class="wp-block-button__link wp-element-button" href="mailto:hi@example.com">Email us</a></div></div>
+ </div>
+</div>
+
+</div></main>
+<footer class="wp-block-template-part"><div class="wp-block-group alignfull wsp3d-footer is-layout-flow">
+ <div class="wp-block-columns is-style-wsp3d-split">
+  <div class="wp-block-column is-layout-flow"><p class="wsp3d-small">© 2026 Nebula Studio</p></div>
+  <div class="wp-block-column is-layout-flow"><nav class="wp-block-navigation"><a class="wp-block-navigation-item__content" href="#work">Work</a><a class="wp-block-navigation-item__content" href="#services">Services</a><a class="wp-block-navigation-item__content" href="#faq">FAQ</a></nav></div>
+ </div>
+ <p class="is-style-wsp3d-display wsp3d-fit">Nebula Studio</p>
+</div></footer>
+</div></body></html>

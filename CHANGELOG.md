@@ -55,6 +55,8 @@ The first version, 1.0.0, is in development. This entry covers the work session 
   - a packaging script;
   - Claude Code plugin marketplace files.
 - **Build script** for a Three.js r187 subset (about 138 KB gzipped) and the Lenis bundle.
+- **Local preview** (`tools/preview/`): runs the plugin's front end without WordPress.
+- **Handoff files:** `CLAUDE.md` and `docs/HANDOFF.md`, so a new session can resume with just "continue".
 
 ### Changed
 
@@ -62,6 +64,7 @@ The first version, 1.0.0, is in development. This entry covers the work session 
 - **Palette slugs:** they no longer contain digits (now `wsp-a` to `wsp-d`), because WordPress rewrote `wsp-c1` as `wsp-c-1`.
 - **Default colours:** adjusted for contrast to `#f26b2e`, `#8b9285`, `#b97f8a` and `#8498ac`.
 - **Requirement:** WSP MCP 3.0.3 or later (the current stable release).
+- **Images:** the README screenshots and the marketplace icon now show the editorial design.
 
 ### Fixed
 
@@ -74,6 +77,6 @@ The first version, 1.0.0, is in development. This entry covers the work session 
 
 ### Known issues
 
-- `SKILL.md` and `README.md` still describe the earlier dark glass design; a rewrite is pending.
+- The `SKILL.md` instructions and the `README.md` text still describe the earlier dark glass design (the screenshots are current). The rewrite is step 1 and step 3 in `docs/HANDOFF.md`.
 
 [Unreleased]: https://github.com/bilalnaseer/wordpress-3d-website/commits/main
