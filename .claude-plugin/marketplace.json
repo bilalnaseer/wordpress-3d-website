@@ -1,0 +1,17 @@
+{
+  "name": "wordpress-3d-website",
+  "owner": {
+    "name": "WebSensePro",
+    "url": "https://github.com/bilalnaseer"
+  },
+  "description": "Free Claude skill that builds interactive 3D WordPress homepages through the WSP MCP connector.",
+  "plugins": [
+    {
+      "name": "wordpress-3d-homepage",
+      "source": "./",
+      "description": "Build an animated 3D WordPress homepage (Three.js hero, editorial design, scroll animations, header, footer, SEO) from core blocks through the WSP MCP connector.",
+      "version": "1.0.0",
+      "tags": ["wordpress", "3d", "threejs", "gutenberg", "mcp"]
+    }
+  ]
+}

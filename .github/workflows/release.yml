@@ -1,0 +1,48 @@
+name: Release
+
+# Push a tag like v1.0.1 to publish:
+#   wsp-3d-scenes.zip               WordPress plugin (the skill installs it from releases/latest)
+#   wordpress-3d-homepage-skill.zip Claude skill for Claude.ai / Claude Desktop upload
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build tools
+        run: npm ci
+
+      - name: Check every version matches the tag
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -Eq "^ \* Version: +${v}$" plugin/wsp-3d-scenes/wsp-3d-scenes.php
+          grep -q "define( 'WSP3D_VERSION', '${v}' );" plugin/wsp-3d-scenes/wsp-3d-scenes.php
+          grep -q "version: \"${v}\"" skills/wordpress-3d-homepage/SKILL.md
+          grep -q "\"version\": \"${v}\"" .claude-plugin/plugin.json
+
+      - name: Lint PHP
+        run: find plugin -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Build the Three.js subset and the zips
+        run: npm run package
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME"
+          dist/wsp-3d-scenes.zip dist/wordpress-3d-homepage-skill.zip
+          --title "$GITHUB_REF_NAME" --generate-notes

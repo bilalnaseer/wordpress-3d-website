@@ -1,0 +1,13 @@
+{
+  "name": "wordpress-3d-homepage",
+  "version": "1.0.0",
+  "description": "Build an animated 3D WordPress homepage (Three.js hero, editorial design, scroll animations, header, footer, SEO) from core blocks through the WSP MCP connector.",
+  "author": {
+    "name": "WebSensePro",
+    "url": "https://github.com/bilalnaseer"
+  },
+  "homepage": "https://github.com/bilalnaseer/wordpress-3d-website",
+  "repository": "https://github.com/bilalnaseer/wordpress-3d-website",
+  "license": "MIT",
+  "keywords": ["wordpress", "3d", "threejs", "gutenberg", "mcp", "skill"]
+}

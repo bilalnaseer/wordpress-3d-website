@@ -1,0 +1,748 @@
+/*!
+ * WSP 3D Scenes — editorial design layer.
+ * Flat colour blocks, giant condensed display type, hairline grids, sharp black
+ * cards and hand-drawn doodles. Colours come from the site palette (slugs
+ * wsp-ink, wsp-paper, wsp-a … wsp-d; no digits, WordPress rewrites them) with
+ * built-in fallbacks.
+ * Fonts: Anton and Inter Tight (SIL Open Font License 1.1), bundled.
+ */
+
+@font-face {
+	font-family: "WSP Display";
+	src: url("../fonts/anton-latin-400.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "WSP Sans";
+	src: url("../fonts/inter-tight-latin-var.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--wsp3d-ink: var(--wp--preset--color--wsp-ink, #0b0b0b);
+	--wsp3d-paper: var(--wp--preset--color--wsp-paper, #ffffff);
+	--wsp3d-c1: var(--wp--preset--color--wsp-a, #f26b2e);
+	--wsp3d-c2: var(--wp--preset--color--wsp-b, #8b9285);
+	--wsp3d-c3: var(--wp--preset--color--wsp-c, #b97f8a);
+	--wsp3d-c4: var(--wp--preset--color--wsp-d, #8498ac);
+	--wsp3d-display: "WSP Display", Anton, "Arial Narrow", Impact, sans-serif;
+	--wsp3d-sans: "WSP Sans", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+	--wsp3d-gutter: clamp(16px, 1.4vw, 20px);
+	--wsp3d-bar-h: 60px;
+	--wsp3d-line: color-mix(in srgb, currentColor 42%, transparent);
+	--wsp3d-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Page template ---------- */
+
+.wsp3d-main {
+	overflow-x: clip;
+}
+.wp-site-blocks > .wsp3d-main,
+.wp-site-blocks > .wsp3d-main + * {
+	margin-block-start: 0;
+}
+.wsp3d-main .wp-block-post-content > * {
+	margin-block: 0;
+}
+
+/* ---------- Sections and grid ---------- */
+
+.wsp3d-section {
+	position: relative;
+	padding: clamp(3rem, 6vw, 6.5rem) var(--wsp3d-gutter) !important;
+}
+.wsp3d-section.wsp3d-tight {
+	padding-block: clamp(1.25rem, 2.5vw, 2.25rem) !important;
+}
+.wsp3d-section > * + * {
+	margin-block-start: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.wp-block-columns.is-style-wsp3d-split {
+	gap: 0 !important;
+	margin-block: 0;
+	align-items: stretch !important;
+}
+.wp-block-columns.is-style-wsp3d-split > .wp-block-column:first-child {
+	padding-right: var(--wsp3d-gutter);
+}
+.wp-block-columns.is-style-wsp3d-split > .wp-block-column + .wp-block-column {
+	padding-left: var(--wsp3d-gutter);
+	border-left: 1px solid var(--wsp3d-line);
+}
+@media (max-width: 781px) {
+	.wp-block-columns.is-style-wsp3d-split > .wp-block-column:first-child {
+		padding-right: 0;
+	}
+	.wp-block-columns.is-style-wsp3d-split > .wp-block-column + .wp-block-column {
+		margin-top: 1.5rem;
+		padding: 1.5rem 0 0;
+		border-left: 0;
+		border-top: 1px solid var(--wsp3d-line);
+	}
+}
+
+.wp-block-separator.is-style-wsp3d-hairline {
+	width: 100%;
+	max-width: none !important;
+	height: 0;
+	margin-block: 0;
+	border: 0;
+	border-top: 1px solid var(--wsp3d-line);
+	background: none;
+	opacity: 1;
+}
+
+/* ---------- Type ---------- */
+
+.is-style-wsp3d-display,
+.wsp3d-display {
+	margin: 0;
+	font-family: var(--wsp3d-display) !important;
+	font-size: clamp(3.75rem, 12.5vw, 13rem);
+	font-weight: 400 !important;
+	line-height: 0.82 !important;
+	letter-spacing: -0.005em !important;
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+.wp-block-column > .is-style-wsp3d-display:not(.wsp3d-fit),
+.wp-block-column > .wsp3d-display:not(.wsp3d-fit) {
+	font-size: clamp(3rem, 8.4vw, 10rem);
+}
+.wsp3d-xl {
+	font-size: clamp(4.5rem, 17vw, 18rem);
+}
+.wsp3d-fit {
+	display: block;
+	width: 100%;
+	font-size: 16vw;
+	white-space: nowrap;
+	text-wrap: nowrap;
+}
+
+.is-style-wsp3d-big,
+.wsp3d-big {
+	font-family: var(--wsp3d-sans);
+	font-size: clamp(1.3rem, 1.85vw, 1.7rem);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+	text-wrap: pretty;
+}
+.wsp3d-small {
+	font-size: 0.82rem;
+	line-height: 1.25;
+	opacity: 0.7;
+}
+.wsp3d-num {
+	font-size: 0.78rem;
+	opacity: 0.7;
+	font-variant-numeric: tabular-nums;
+}
+.wsp3d-measure {
+	max-width: 30rem;
+}
+.is-style-wsp3d-big.wsp3d-statement,
+.wsp3d-big.wsp3d-statement {
+	font-size: clamp(2rem, 4.2vw, 4.4rem);
+	line-height: 1;
+	letter-spacing: -0.045em;
+	text-wrap: balance;
+}
+
+/* Hand-drawn doodles. On headings they sit after the last word; on a group the brush X sits behind its content. */
+.wsp3d-doodle-star,
+.wsp3d-doodle-sparkle {
+	--wsp3d-doodle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 8 77 88 8 38h84L23 88 53 13'/%3E%3Cpath d='M46 18 70 84' stroke-width='3' opacity='.55'/%3E%3C/svg%3E");
+}
+.wsp3d-doodle-sparkle {
+	--wsp3d-doodle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M38 10c3 23 9 31 31 34-22 4-28 11-31 35-3-24-9-31-31-35 22-3 28-11 31-34z'/%3E%3Cpath d='M78 52c2 11 5 15 15 17-10 2-13 6-15 17-2-11-5-15-15-17 10-2 13-6 15-17z'/%3E%3C/svg%3E");
+}
+.wsp3d-doodle-star::after,
+.wsp3d-doodle-sparkle::after {
+	content: "";
+	display: inline-block;
+	width: 0.62em;
+	height: 0.62em;
+	margin-left: -0.12em;
+	vertical-align: top;
+	background: var(--wsp3d-doodle-color, var(--wsp3d-paper));
+	-webkit-mask: var(--wsp3d-doodle) center / contain no-repeat;
+	mask: var(--wsp3d-doodle) center / contain no-repeat;
+	transform: rotate(-10deg) translateY(-0.12em);
+}
+.wsp3d-doodle-x {
+	position: relative;
+	isolation: isolate;
+}
+.wsp3d-doodle-x::before {
+	content: "";
+	position: absolute;
+	inset: -8% -6%;
+	z-index: -1;
+	background: var(--wsp3d-doodle-color, var(--wsp3d-c1));
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M13 10c22 24 46 50 75 80' stroke-width='15'/%3E%3Cpath d='M87 9C64 33 39 59 11 91' stroke-width='14'/%3E%3Cpath d='M8 17c22 22 48 50 70 76M20 6c20 22 46 48 74 76' stroke-width='4' opacity='.7'/%3E%3Cpath d='M93 18C72 40 46 66 22 94M78 5C56 29 30 56 5 84' stroke-width='3' opacity='.6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M13 10c22 24 46 50 75 80' stroke-width='15'/%3E%3Cpath d='M87 9C64 33 39 59 11 91' stroke-width='14'/%3E%3Cpath d='M8 17c22 22 48 50 70 76M20 6c20 22 46 48 74 76' stroke-width='4' opacity='.7'/%3E%3Cpath d='M93 18C72 40 46 66 22 94M78 5C56 29 30 56 5 84' stroke-width='3' opacity='.6'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+}
+
+/* ---------- Cards ---------- */
+
+.wp-block-group.is-style-wsp3d-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	min-height: clamp(11rem, 19vw, 16.5rem);
+	padding: 12px 14px !important;
+	border-radius: 0;
+	color: var(--wsp3d-paper);
+	background: var(--wsp3d-ink);
+	transition: transform 0.5s var(--wsp3d-ease);
+}
+.wp-block-group.is-style-wsp3d-card > * {
+	margin: 0 !important;
+}
+.wp-block-group.is-style-wsp3d-card h3 {
+	margin-top: auto !important;
+	font-family: var(--wsp3d-sans) !important;
+	font-size: clamp(1.15rem, 1.55vw, 1.5rem);
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+	text-transform: none;
+}
+.wp-block-group.is-style-wsp3d-card p:not(.wsp3d-num) {
+	font-size: 0.95rem;
+	line-height: 1.3;
+	opacity: 0.72;
+}
+@media (hover: hover) {
+	.wp-block-group.is-style-wsp3d-card:hover {
+		transform: translateY(-6px) rotate(-1.2deg);
+	}
+}
+.wsp3d-cards {
+	gap: 12px !important;
+}
+
+/* ---------- Buttons ---------- */
+
+.wp-block-button.is-style-wsp3d-block > .wp-block-button__link {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	min-width: min(13.75rem, 100%);
+	min-height: 5rem;
+	padding: 12px 52px 10px 12px;
+	border: 0;
+	border-radius: 0 !important;
+	color: var(--wsp3d-paper) !important;
+	background: var(--wsp3d-ink) !important;
+	font-family: var(--wsp3d-sans);
+	font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	text-align: left;
+	text-decoration: none;
+	transition: background-color 0.25s, color 0.25s;
+}
+.wp-block-button.is-style-wsp3d-block > .wp-block-button__link::after {
+	content: "";
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 22px;
+	height: 22px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10.2'/%3E%3Cpath d='M7 12h10m-4-4 4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10.2'/%3E%3Cpath d='M7 12h10m-4-4 4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.wp-block-button.is-style-wsp3d-block > .wp-block-button__link:hover,
+.wp-block-button.is-style-wsp3d-block > .wp-block-button__link:focus-visible {
+	color: var(--wsp3d-ink) !important;
+	background: var(--wsp3d-paper) !important;
+}
+.wp-block-button.is-style-wsp3d-line > .wp-block-button__link {
+	padding: 0 0 3px;
+	border: 0;
+	border-bottom: 1px solid currentColor;
+	border-radius: 0 !important;
+	color: inherit !important;
+	background: none !important;
+	font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	text-decoration: none;
+}
+.wp-block-button.is-style-wsp3d-line > .wp-block-button__link::after {
+	content: " \2198";
+}
+
+/* Docked call to action: fixed bottom-right on wide screens, tucked away at the footer. */
+@media (min-width: 782px) {
+	.wp-block-buttons.wsp3d-dock {
+		position: fixed;
+		right: var(--wsp3d-gutter);
+		bottom: var(--wsp3d-gutter);
+		z-index: 90;
+		margin: 0 !important;
+		transition: transform 0.45s var(--wsp3d-ease), opacity 0.45s;
+	}
+	.wsp3d-dock-away .wp-block-buttons.wsp3d-dock {
+		opacity: 0;
+		pointer-events: none;
+		transform: translateY(140%);
+	}
+}
+
+/* ---------- Header bar and footer (template parts) ---------- */
+
+.wp-block-template-part:has(> .is-style-wsp3d-bar) {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 100;
+}
+.wp-block-group.is-style-wsp3d-bar {
+	min-height: var(--wsp3d-bar-h);
+	padding: 9px var(--wsp3d-gutter) !important;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	color: var(--wsp3d-bar-fg, var(--wsp3d-paper));
+	background: var(--wsp3d-bar-bg, var(--wsp3d-c1));
+	font-family: var(--wsp3d-sans);
+	font-size: 0.9rem;
+	letter-spacing: -0.01em;
+	transition: background-color 0.45s var(--wsp3d-ease), color 0.45s var(--wsp3d-ease);
+}
+.is-style-wsp3d-bar a {
+	color: inherit;
+	text-decoration: none;
+}
+.is-style-wsp3d-bar a:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.is-style-wsp3d-bar .wp-block-site-title {
+	margin: 0;
+	font-size: 0.92rem;
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+.is-style-wsp3d-bar .wp-block-site-tagline {
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 1.2;
+	opacity: 0.65;
+}
+.is-style-wsp3d-bar .wp-block-navigation {
+	font-size: 0.92rem;
+}
+
+.wsp3d-footer {
+	overflow: clip;
+	padding: clamp(2.5rem, 5vw, 4rem) var(--wsp3d-gutter) 0 !important;
+	color: var(--wsp3d-paper);
+	background: var(--wsp3d-ink);
+}
+.wsp3d-footer a {
+	color: inherit;
+	text-decoration: none;
+}
+.wsp3d-footer a:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.wsp3d-footer .wsp3d-fit {
+	margin-top: clamp(2rem, 5vw, 4rem) !important;
+	margin-bottom: -0.07em !important;
+	line-height: 0.78 !important;
+}
+
+/* ---------- FAQ, quotes, stats, marquee ---------- */
+
+.wp-block-details.is-style-wsp3d-faq {
+	margin: 0 !important;
+	padding: 1.1rem 0;
+	border-top: 1px solid var(--wsp3d-line);
+}
+.wp-block-details.is-style-wsp3d-faq:last-child {
+	border-bottom: 1px solid var(--wsp3d-line);
+}
+.wp-block-details.is-style-wsp3d-faq summary {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+	list-style: none;
+	cursor: pointer;
+}
+.wp-block-details.is-style-wsp3d-faq summary::-webkit-details-marker {
+	display: none;
+}
+.wp-block-details.is-style-wsp3d-faq summary::after {
+	content: "+";
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.7rem;
+	height: 1.7rem;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	font-size: 1.1rem;
+	line-height: 1;
+	transition: transform 0.3s var(--wsp3d-ease);
+}
+.wp-block-details.is-style-wsp3d-faq[open] summary::after {
+	transform: rotate(45deg);
+}
+.wp-block-details.is-style-wsp3d-faq > :not(summary) {
+	max-width: 46rem;
+	margin-top: 0.75rem;
+	font-size: 1.05rem;
+	opacity: 0.85;
+}
+
+.wp-block-quote.is-style-wsp3d-quote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.wp-block-quote.is-style-wsp3d-quote p {
+	font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.035em;
+}
+.wp-block-quote.is-style-wsp3d-quote cite {
+	display: block;
+	margin-top: 1rem;
+	font-size: 0.8rem;
+	font-style: normal;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	opacity: 0.7;
+}
+
+.wsp3d-count {
+	margin: 0 !important;
+	font-family: var(--wsp3d-display) !important;
+	font-size: clamp(3.5rem, 9vw, 8.5rem);
+	font-weight: 400;
+	line-height: 0.85;
+	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
+}
+.wsp3d-stats {
+	gap: 0 !important;
+}
+.wsp3d-stats > * {
+	padding-inline: var(--wsp3d-gutter);
+	border-left: 1px solid var(--wsp3d-line);
+}
+.wsp3d-stats > :first-child {
+	padding-left: 0;
+	border-left: 0;
+}
+.wsp3d-stats > * > * + * {
+	margin-top: 0.75rem !important;
+}
+
+.wsp3d-marquee {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem 2.5rem;
+}
+.wsp3d-marquee > * {
+	margin: 0 !important;
+	font-family: var(--wsp3d-display);
+	font-size: clamp(2.5rem, 6vw, 5.5rem);
+	line-height: 0.9;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.wsp3d-marquee.is-running {
+	flex-wrap: nowrap;
+	justify-content: flex-start;
+	gap: 0;
+	overflow: hidden;
+}
+.wsp3d-marquee-track {
+	display: flex;
+	flex: none;
+	animation: wsp3d-marquee var(--wsp3d-marquee-speed, 32s) linear infinite;
+}
+.wsp3d-marquee-track > *::after {
+	content: "\2736";
+	margin-inline: 0.45em;
+	font-size: 0.55em;
+	vertical-align: 0.35em;
+}
+
+/* ---------- 3D hero hosts ---------- */
+
+.is-style-wsp3d-ring,
+.is-style-wsp3d-blob,
+.is-style-wsp3d-particles,
+.is-style-wsp3d-shapes {
+	position: relative;
+	isolation: isolate;
+	overflow: clip;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 2rem;
+	min-height: calc(100svh - var(--wsp3d-head, var(--wsp3d-bar-h)) - var(--wp-admin--admin-bar--height, 0px));
+	padding: clamp(0.25rem, 0.8vw, 0.75rem) var(--wsp3d-gutter) var(--wsp3d-gutter) !important;
+}
+.is-style-wsp3d-ring > *,
+.is-style-wsp3d-blob > *,
+.is-style-wsp3d-particles > *,
+.is-style-wsp3d-shapes > * {
+	margin-block: 0 !important;
+}
+.wsp3d-band {
+	min-height: clamp(22rem, 60svh, 38rem);
+}
+.wsp3d-ring-labels {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.wsp3d-canvas {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	max-width: none !important;
+	margin: 0 !important;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 1.2s var(--wsp3d-ease);
+}
+.wsp3d-canvas--front {
+	z-index: 3;
+}
+.wsp3d-canvas.is-ready {
+	opacity: 1;
+}
+.wsp3d-canvas canvas {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+.wsp3d-toggle {
+	position: absolute;
+	bottom: var(--wsp3d-gutter);
+	left: 50%;
+	z-index: 4;
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin: 0 !important;
+	padding: 0;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	color: inherit;
+	background: transparent;
+	cursor: pointer;
+	opacity: 0.6;
+	transform: translateX(-50%);
+	transition: opacity 0.2s;
+}
+.wsp3d-toggle:hover,
+.wsp3d-toggle:focus-visible {
+	opacity: 1;
+}
+.wsp3d-toggle svg {
+	width: 0.8rem;
+	height: 0.8rem;
+	fill: currentColor;
+}
+
+.editor-styles-wrapper .is-style-wsp3d-ring::before,
+.editor-styles-wrapper .is-style-wsp3d-blob::before,
+.editor-styles-wrapper .is-style-wsp3d-particles::before,
+.editor-styles-wrapper .is-style-wsp3d-shapes::before {
+	content: "3D scene · animates on the live page";
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	z-index: 5;
+	padding: 6px 10px;
+	font: 600 11px/1 system-ui, sans-serif;
+	color: #fff;
+	background: rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Scroll motion (motion.js) ---------- */
+
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+	overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+	pointer-events: none;
+}
+
+/* Stacked full-screen sections: each sticks while the next slides over it,
+   pivoting from its top-left corner as it straightens. */
+.wsp3d-motion .wsp3d-layer {
+	position: sticky;
+	transform-origin: 0 0;
+}
+.wsp3d-motion .wsp3d-layer:not(.wsp3d-tight):not(.wsp3d-layer--hero) {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: calc(100svh - var(--wsp3d-head, var(--wsp3d-bar-h)) - var(--wp-admin--admin-bar--height, 0px));
+}
+.wsp3d-motion .wsp3d-layer--flow {
+	position: relative;
+}
+.wsp3d-motion .wsp3d-footer {
+	position: relative;
+	z-index: 60;
+}
+.wsp3d-motion .wp-block-group.is-style-wsp3d-bar {
+	transition: none;
+}
+
+/* Headline words stretch up; cards rise; media turns; big text fades up. */
+.wsp3d-word {
+	display: inline-block;
+	transform: scaleY(var(--wsp3d-sy, 1));
+	transform-origin: 50% 100%;
+}
+.wsp3d-motion .wsp3d-cards > *,
+.wsp3d-motion .wsp3d-stagger > * {
+	translate: 0 var(--wsp3d-ty, 0px);
+	animation: none !important;
+}
+.wsp3d-motion .wsp3d-reveal {
+	animation: none !important;
+}
+.wsp3d-turn {
+	transform: perspective(1100px) rotateX(var(--wsp3d-turn-x, 0deg)) rotateY(var(--wsp3d-turn-y, 0deg));
+}
+.wsp3d-motion .wsp3d-main .is-style-wsp3d-big,
+.wsp3d-motion .wsp3d-main .wsp3d-big {
+	opacity: var(--wsp3d-in, 1);
+	translate: 0 calc((1 - var(--wsp3d-in, 1)) * 28px);
+}
+
+/* The hero headline waits for its intro; it shows anyway after 2.5 s if scripts fail. */
+@media (prefers-reduced-motion: no-preference) {
+	.wsp3d-js .wsp3d-main .is-style-wsp3d-ring h1 {
+		opacity: 0;
+		animation: wsp3d-failsafe 0.01s 2.5s forwards;
+	}
+}
+@keyframes wsp3d-failsafe {
+	to {
+		opacity: 1;
+	}
+}
+
+/* Doodles wiggle like stop-motion. */
+@keyframes wsp3d-shake {
+	0%,
+	100% {
+		rotate: -5deg;
+	}
+	33% {
+		rotate: 0deg;
+	}
+	66% {
+		rotate: -10deg;
+	}
+}
+@keyframes wsp3d-jitter {
+	0%,
+	100% {
+		rotate: 0deg;
+		scale: 1;
+	}
+	50% {
+		rotate: 1.5deg;
+		scale: 1.02;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.wsp3d-doodle-star::after,
+	.wsp3d-doodle-sparkle::after {
+		animation: wsp3d-shake 0.9s steps(1, end) infinite;
+	}
+	.wsp3d-doodle-x::before {
+		animation: wsp3d-jitter 0.8s steps(1, end) infinite;
+	}
+}
+
+/* ---------- Motion ---------- */
+
+.wsp3d-tilt {
+	transform: perspective(900px) rotateX(var(--wsp3d-rx, 0deg)) rotateY(var(--wsp3d-ry, 0deg));
+	transition: transform 0.6s var(--wsp3d-ease);
+}
+.wsp3d-tilt.is-tilting {
+	transition-duration: 0.1s;
+}
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.wsp3d-reveal,
+		.wsp3d-stagger > * {
+			animation: wsp3d-rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 70%;
+		}
+		.wsp3d-stagger > :nth-child(2n + 2) {
+			animation-range: entry 10% entry 80%;
+		}
+	}
+}
+@keyframes wsp3d-rise {
+	from {
+		opacity: 0;
+		translate: 0 3rem;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+@keyframes wsp3d-marquee {
+	to {
+		transform: translate3d(-100%, 0, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wsp3d-marquee-track {
+		animation: none !important;
+	}
+	.wsp3d-tilt,
+	.wp-block-group.is-style-wsp3d-card:hover {
+		transform: none !important;
+	}
+}
