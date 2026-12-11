@@ -53,28 +53,32 @@ function drawCard(canvas, { title, index, ink, paper, accent, block }) {
 
 	g.fillStyle = paper;
 	g.textBaseline = 'alphabetic';
-	g.font = `500 64px ${SANS}`;
-	wrap(g, title, pad, 104, w - pad * 2, 64, 3);
+	g.font = `500 76px ${SANS}`;
+	wrap(g, title, pad, 112, w - pad * 2, 70, 3);
 
 	g.globalAlpha = 0.55;
 	g.font = `500 22px ${SANS}`;
-	g.fillText(String(index + 1).padStart(2, '0'), pad, 300);
+	g.fillText(String(index + 1).padStart(2, '0'), pad, 312);
 	g.globalAlpha = 0.35;
-	g.fillRect(pad, 318, w - pad * 2, 2);
+	g.fillRect(pad, 328, w - pad * 2, 2);
 	g.globalAlpha = 1;
 
-	// Accent pill, like a "learn more" chip.
+	// White pill with an accent dot, like a "learn more" chip.
+	g.fillStyle = paper;
+	g.beginPath();
+	g.roundRect(pad, 350, 186, 50, 8);
+	g.fill();
 	g.fillStyle = accent;
 	g.beginPath();
-	g.roundRect(pad, 342, 176, 48, 24);
+	g.arc(pad + 26, 375, 9, 0, Math.PI * 2);
 	g.fill();
 	g.fillStyle = ink;
 	g.font = `600 22px ${SANS}`;
-	g.fillText('Explore ↗', pad + 22, 374);
+	g.fillText('Explore ↗', pad + 48, 383);
 
 	// Colour block with a big display number, in place of a photo.
 	g.fillStyle = block;
-	g.fillRect(pad, 418, w - pad * 2, h - 418 - pad);
+	g.fillRect(pad, 426, w - pad * 2, h - 426 - pad);
 	g.fillStyle = ink;
 	g.font = `400 250px ${DISPLAY}`;
 	g.fillText(String(index + 1).padStart(2, '0'), pad + 14, h - pad - 18);
@@ -100,12 +104,47 @@ export default function createRing({ THREE, renderer, colors, quality, options, 
 	tilt.add(spin);
 	scene.add(tilt);
 
+	// A black brush scribble tucked under the ring's front-right card; it re-draws in
+	// stop-motion, like the doodles elsewhere on the page.
+	const scribbleCanvas = document.createElement('canvas');
+	scribbleCanvas.width = 640;
+	scribbleCanvas.height = 320;
+	const scribbleTexture = new THREE.CanvasTexture(scribbleCanvas);
+	scribbleTexture.colorSpace = THREE.SRGBColorSpace;
+	const scribble = new THREE.Mesh(
+		new THREE.PlaneGeometry(2.6, 1.3),
+		new THREE.MeshBasicMaterial({ map: scribbleTexture, transparent: true, depthWrite: false })
+	);
+	scribble.position.set(1.4, -1.0, 1.0);
+	scribble.rotation.set(-0.2, 0.25, 0);
+	tilt.add(scribble);
+	let scribbleStep = -1;
+	const drawScribble = (step) => {
+		const g = scribbleCanvas.getContext('2d');
+		g.clearRect(0, 0, 640, 320);
+		g.strokeStyle = palette.ink;
+		g.lineCap = 'round';
+		let seed = step * 9301 + 49297;
+		const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+		for (let i = 0; i < 11; i++) {
+			g.lineWidth = 4 + rnd() * 7;
+			g.globalAlpha = 0.75 + rnd() * 0.25;
+			const x0 = 40 + rnd() * 70 + i * 14;
+			const y0 = 20 + rnd() * 24 + i * 7;
+			g.beginPath();
+			g.moveTo(x0, y0);
+			g.quadraticCurveTo(x0 + 150 + rnd() * 40, y0 + 60 + rnd() * 30, x0 + 330 + rnd() * 60, y0 + 140 + rnd() * 30);
+			g.stroke();
+		}
+		scribbleTexture.needsUpdate = true;
+	};
+
 	const labels = readLabels(host);
 	const count = Math.min(10, Math.max(7, labels.length));
 	const radius = 2.3;
 	const height = 2.15;
 	const step = (Math.PI * 2) / count;
-	const arc = step * 0.82;
+	const arc = step * 0.7;
 	// Inside of the ring: a deep shade of the hero colour, like a cast shadow.
 	const backColor = colors.bg.clone().multiplyScalar(0.16);
 
@@ -135,7 +174,7 @@ export default function createRing({ THREE, renderer, colors, quality, options, 
 
 	// Redraw once the bundled fonts are ready so the cards use them.
 	if (document.fonts && document.fonts.load) {
-		Promise.all([document.fonts.load(`500 64px ${SANS}`), document.fonts.load(`400 250px ${DISPLAY}`)])
+		Promise.all([document.fonts.load(`500 76px ${SANS}`), document.fonts.load(`400 250px ${DISPLAY}`)])
 			.then(() => {
 				for (const card of cards) {
 					drawCard(card.canvas, card.info);
@@ -152,6 +191,7 @@ export default function createRing({ THREE, renderer, colors, quality, options, 
 	let spinAngle = 0;
 
 	const setVisible = (front) => {
+		scribble.visible = front;
 		for (const card of cards) {
 			card.face.visible = card.front === front;
 			card.rear.visible = card.front === front;
@@ -164,19 +204,20 @@ export default function createRing({ THREE, renderer, colors, quality, options, 
 			camera.updateProjectionMatrix();
 			const view = lib.viewSize(THREE, camera, camera.position.z);
 			layout.viewH = view.height;
-			const targetWidth = width >= 900 ? view.width * 0.46 : view.width * 0.9;
-			layout.scale = Math.min(targetWidth / (radius * 2.1), (view.height * 0.62) / height);
+			const targetWidth = width >= 900 ? view.width * 0.47 : view.width * 0.92;
+			layout.scale = Math.min(targetWidth / (radius * 2.1), (view.height * 0.66) / height);
 			tilt.scale.setScalar(layout.scale);
 
 			// Centre the ring on the lower part of the wordmark when there is one.
-			let anchor = 0.42;
+			let anchor = 0.5;
 			const mark = host.querySelector('.wsp3d-fit, .is-style-wsp3d-display, .wsp3d-display');
 			if (mark) {
-				const hostRect = host.getBoundingClientRect();
-				const markRect = mark.getBoundingClientRect();
-				anchor = (markRect.top + markRect.height * 0.7 - hostRect.top) / Math.max(1, hostRect.height);
+				const mStyle = getComputedStyle(mark);
+				const stretch = parseFloat(mStyle.getPropertyValue('--wsp3d-stretch')) || 1;
+				const glyphH = (mark.offsetHeight - parseFloat(mStyle.paddingBottom || 0)) * stretch;
+				anchor = (mark.offsetTop + glyphH * 0.66) / Math.max(1, host.clientHeight);
 			}
-			tilt.position.y = (0.5 - Math.min(0.62, Math.max(0.3, anchor))) * view.height;
+			tilt.position.y = (0.5 - Math.min(0.68, Math.max(0.3, anchor))) * view.height;
 			tilt.position.x = options.align === 'left' ? -view.width * 0.2 : options.align === 'right' ? view.width * 0.2 : 0;
 		},
 
@@ -184,8 +225,13 @@ export default function createRing({ THREE, renderer, colors, quality, options, 
 			const p = state.pointer;
 			spinAngle += dt * 0.3 * options.speed;
 			spin.rotation.y = spinAngle + state.scroll * Math.PI * 0.9;
-			tilt.rotation.x = 0.24 + p.y * 0.08;
-			tilt.rotation.z = -0.16 + p.x * 0.06;
+			tilt.rotation.x = 0.2 + p.y * 0.08;
+			tilt.rotation.z = -0.24 + p.x * 0.06;
+			const frame = Math.floor(time / 0.9) % 3;
+			if (frame !== scribbleStep) {
+				scribbleStep = frame;
+				drawScribble(frame);
+			}
 			scene.updateMatrixWorld();
 
 			tilt.getWorldPosition(center);
@@ -224,6 +270,9 @@ export default function createRing({ THREE, renderer, colors, quality, options, 
 		},
 
 		dispose() {
+			scribble.geometry.dispose();
+			scribble.material.dispose();
+			scribbleTexture.dispose();
 			for (const card of cards) {
 				card.geometry.dispose();
 				card.texture.dispose();

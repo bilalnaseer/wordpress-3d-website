@@ -68,7 +68,7 @@ These are settled; don't reopen them.
   - WooCommerce;
   - Elementor;
   - Plugin Check.
-- **WSP 3D Scenes development copy:** in `wp-content/plugins/wsp-3d-scenes`, with `WSP3D_VERSION` set to `1.0.0-dev5` (`particles.js` and `shapes.js` match the repository). Its PHP and JS match the repository. The differences:
+- **WSP 3D Scenes development copy:** in `wp-content/plugins/wsp-3d-scenes`, with `WSP3D_VERSION` set to `1.0.0-dev7` (JS files match the repository; `wsp3d.css` has the ring rules appended at the end). Its PHP and JS match the repository. The differences:
   - `assets/vendor/three/three.module.min.js` is jsDelivr's full Three.js r187 build, not the subset;
   - `assets/css/wsp3d.css` has the statement rule appended at the end;
   - its CSS fallback colours are the old ones (the site palette overrides them).
@@ -79,6 +79,7 @@ These are settled; don't reopen them.
   - The footer template part is customised as the black footer with the site-title wordmark.
 - **Global styles:** palette `wsp-ink #0b0b0b`, `wsp-paper #ffffff`, `wsp-a #f26b2e`, `wsp-b #8b9285`, `wsp-c #b97f8a`, `wsp-d #8498ac`, with the WSP Sans and WSP Display typography.
 - **Scene preview pages (2026-12-11):** pages 617, 618 and 619 (`preview-blob`, `preview-particles`, `preview-shapes`, all published), each with a hero and eight more sections, and templates `page-preview-blob`, `-particles` and `-shapes`. Delete all six when no longer needed (step 5's demo page cleanup).
+- **Ring hero polish (2026-12-11):** compared with follow.art, the ring hero now has a vertically stretched wordmark (`--wsp3d-stretch`, set in `initFit`), a bigger and more tilted ring with gaps between cards, white pill buttons and a stop-motion brush scribble. `docs/scene-ring.gif` still shows the old ring and needs re-recording before the README is committed.
 - **Site identity:** the site title is "WordPress MCP Plugin" and the tagline is "Free 3D homepages, built by Claude".
 - **WSP Site Context:** the AGENTS.md and CHANGELOG files there still describe the old blob and "Nebula" design.
 

@@ -507,6 +507,13 @@
 	min-height: calc(100svh - var(--wsp3d-head, var(--wsp3d-bar-h)) - var(--wp-admin--admin-bar--height, 0px));
 	padding: clamp(0.25rem, 0.8vw, 0.75rem) var(--wsp3d-gutter) var(--wsp3d-gutter) !important;
 }
+.is-style-wsp3d-ring {
+	padding-top: clamp(0.9rem, 1.3vw, 1.3rem) !important;
+}
+.is-style-wsp3d-ring .wsp3d-fit {
+	transform-origin: 50% 0;
+	scale: 1 var(--wsp3d-stretch, 1);
+}
 .is-style-wsp3d-ring > *,
 .is-style-wsp3d-blob > *,
 .is-style-wsp3d-particles > *,

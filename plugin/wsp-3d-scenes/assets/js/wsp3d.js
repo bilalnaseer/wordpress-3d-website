@@ -355,6 +355,17 @@ function initFit() {
 		range.selectNodeContents(el);
 		const textWidth = range.getBoundingClientRect().width;
 		if (textWidth > 0) el.style.fontSize = `${((100 * width) / textWidth) * 0.995}px`;
+		// The ring hero's wordmark is stretched taller, like a poster headline, and keeps its space.
+		const host = el.closest('.is-style-wsp3d-ring');
+		if (host) {
+			el.style.setProperty('--wsp3d-stretch', '1');
+			el.style.paddingBottom = '0px';
+			const lineH = el.offsetHeight;
+			const target = host.clientHeight * (window.innerWidth < 700 ? 0.4 : 0.56);
+			const stretch = Math.min(2.3, Math.max(1, target / Math.max(1, lineH)));
+			el.style.setProperty('--wsp3d-stretch', stretch.toFixed(3));
+			el.style.paddingBottom = `${(lineH * (stretch - 1)).toFixed(1)}px`;
+		}
 	};
 	const fitAll = (force) => {
 		items.forEach((el) => fit(el, force));
