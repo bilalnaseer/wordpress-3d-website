@@ -20,9 +20,9 @@ export default function createShapes({ THREE, renderer, colors, quality, options
 	// Opaque backdrop: gives the glass something colourful to refract.
 	const backdropUniforms = {
 		uTime: { value: 0 },
-		uC1: { value: colors.c1 },
-		uC2: { value: colors.c2 },
-		uC3: { value: colors.c3 },
+		uC1: { value: colors.isDark ? colors.c1 : colors.bg.clone().lerp(colors.paper, 0.3) },
+		uC2: { value: colors.isDark ? colors.c2 : colors.bg.clone().lerp(colors.paper, 0.15) },
+		uC3: { value: colors.isDark ? colors.c3 : colors.bg.clone().lerp(colors.ink, 0.22) },
 		uBg: { value: colors.bg },
 		uFocus: { value: new THREE.Vector2(0.68, 0.5) },
 	};

@@ -35,9 +35,12 @@ export default function createParticles({ THREE, renderer, colors, quality, opti
 		uC1: { value: colors.c1 },
 		uC2: { value: colors.c2 },
 		uC3: { value: colors.c3 },
+		uInk: { value: colors.ink },
+		uPaper: { value: colors.paper },
+		uLight: { value: colors.isDark ? 0 : 1 },
 		uMouse: { value: new THREE.Vector2(0, -100) },
 		uRipple: { value: 0 },
-		uSize: { value: low ? 3.2 : 3.6 },
+		uSize: { value: (low ? 3.2 : 3.6) * (colors.isDark ? 1 : 1.7) },
 		uPixelRatio: { value: renderer.getPixelRatio() },
 		uHalfWidth: { value: width / 2 },
 		uGlow: { value: colors.isDark ? 1 : 0.8 },
@@ -70,6 +73,9 @@ uniform float uTime;
 uniform vec3 uC1;
 uniform vec3 uC2;
 uniform vec3 uC3;
+uniform vec3 uInk;
+uniform vec3 uPaper;
+uniform float uLight;
 uniform vec2 uMouse;
 uniform float uRipple;
 uniform float uSize;
@@ -94,9 +100,10 @@ void main() {
 	float side = clamp(position.x / uHalfWidth * 0.5 + 0.5, 0.0, 1.0);
 	vec3 col = mix(uC2, uC1, smoothstep(0.1, 0.9, side));
 	col = mix(col, uC3, smoothstep(0.62, 1.0, h));
-	vColor = col * (0.75 + h * 1.25);
+	if (uLight > 0.5) col = mix(uInk, uPaper, smoothstep(0.25, 0.75, h * 0.7 + side * 0.3));
+	vColor = uLight > 0.5 ? col : col * (0.75 + h * 1.25);
 	float twinkle = 0.75 + 0.25 * sin(t * 1.7 + aSeed * 40.0);
-	vAlpha = smoothstep(40.0, 12.0, dist) * smoothstep(0.8, 3.0, dist) * (0.55 + 0.45 * h) * twinkle;
+	vAlpha = smoothstep(40.0, 12.0, dist) * smoothstep(0.8, 3.0, dist) * (0.55 + 0.45 * h) * twinkle * (uLight > 0.5 ? 1.8 : 1.0);
 }`,
 		})
 	);
@@ -128,6 +135,8 @@ attribute float aSeed;
 uniform float uTime;
 uniform vec3 uC2;
 uniform vec3 uC3;
+uniform vec3 uPaper;
+uniform float uLight;
 uniform float uSize;
 uniform float uPixelRatio;
 varying vec3 vColor;
@@ -140,7 +149,7 @@ void main() {
 	gl_Position = projectionMatrix * mv;
 	float dist = -mv.z;
 	gl_PointSize = uSize * uPixelRatio * (0.6 + aSeed) * (9.0 / dist);
-	vColor = mix(uC2, uC3, aSeed);
+	vColor = uLight > 0.5 ? uPaper : mix(uC2, uC3, aSeed);
 	vAlpha = smoothstep(30.0, 8.0, dist) * smoothstep(0.0, 1.5, p.y) * smoothstep(8.6, 6.0, p.y) * 0.55;
 }`,
 		})

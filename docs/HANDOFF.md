@@ -68,7 +68,7 @@ These are settled; don't reopen them.
   - WooCommerce;
   - Elementor;
   - Plugin Check.
-- **WSP 3D Scenes development copy:** in `wp-content/plugins/wsp-3d-scenes`, with `WSP3D_VERSION` set to `1.0.0-dev4`. Its PHP and JS match the repository. The differences:
+- **WSP 3D Scenes development copy:** in `wp-content/plugins/wsp-3d-scenes`, with `WSP3D_VERSION` set to `1.0.0-dev5` (`particles.js` and `shapes.js` match the repository). Its PHP and JS match the repository. The differences:
   - `assets/vendor/three/three.module.min.js` is jsDelivr's full Three.js r187 build, not the subset;
   - `assets/css/wsp3d.css` has the statement rule appended at the end;
   - its CSS fallback colours are the old ones (the site palette overrides them).
@@ -78,12 +78,13 @@ These are settled; don't reopen them.
   - The header template part is customised as the header bar (`is-style-wsp3d-bar`, which takes the colour of the section under it).
   - The footer template part is customised as the black footer with the site-title wordmark.
 - **Global styles:** palette `wsp-ink #0b0b0b`, `wsp-paper #ffffff`, `wsp-a #f26b2e`, `wsp-b #8b9285`, `wsp-c #b97f8a`, `wsp-d #8498ac`, with the WSP Sans and WSP Display typography.
+- **Scene preview pages (2026-12-11):** pages 617, 618 and 619 (`preview-blob`, `preview-particles`, `preview-shapes`, all published), each with a hero and eight more sections, and templates `page-preview-blob`, `-particles` and `-shapes`. Delete all six when no longer needed (step 5's demo page cleanup).
 - **Site identity:** the site title is "WordPress MCP Plugin" and the tagline is "Free 3D homepages, built by Claude".
 - **WSP Site Context:** the AGENTS.md and CHANGELOG files there still describe the old blob and "Nebula" design.
 
 ## Next steps
 
-- [ ] **1. Rewrite `skills/wordpress-3d-homepage/SKILL.md` for the editorial design.**
+- [x] **1. Rewrite `skills/wordpress-3d-homepage/SKILL.md` for the editorial design.**
 
   Keep the structure (token rules, steps 0 to 8, later edits), the tool list and the plugin install URL. Change the following:
   - **`description`** (at most 1024 characters): an animated, editorial 3D homepage, with a card-ring hero, bold colour-block sections and follow.art-style scroll animations, built from core blocks through WSP MCP. Keep the "Use when…" triggers.
@@ -105,13 +106,13 @@ These are settled; don't reopen them.
   - **Later edits:** swap scenes with `is-style-wsp3d-ring`, `-blob`, `-particles` or `-shapes`. The ring's card titles live in the hidden `wsp3d-ring-labels` paragraph.
   - **Length:** keep the file short, because it is read on every run.
 
-- [ ] **2. Check the other three scenes in the editorial design.**
+- [x] **2. Check the other three scenes in the editorial design.** Done 2026-12-11 on the Studio palette. Blob needed no change. Particles and shapes now draw for light backgrounds (`particles.js`: ink and paper dots; `shapes.js`: backdrop glows are tints of the section colour). Not yet checked on the Riso, Forest and Mono palettes. Preview tip: scene modules are cached by `?ver=preview`, so refresh that exact URL after editing.
   - **Why:** blob, particles and shapes were built for the old dark design and haven't been seen on flat colour blocks.
   - **How:** in `tools/preview/index.html`, change the hero group's `is-style-wsp3d-ring` to each of the other scenes, and look at each one.
   - **Fix:** tune the colours, which come from `readColors`: `bg`, `c1` to `c4`, `ink` and `paper`. Stop when each suits the editorial look. If a scene can't be made to fit, take it out of the skill's choices.
   - **Screenshots:** add one per scene to `docs/` if they make the README better.
 
-- [ ] **3. Rewrite the `README.md` text.** The screenshots are already current.
+- [x] **3. Rewrite the `README.md` text.** Done 2026-12-11, awaiting the owner's review before commit. It now has four scene clips (`docs/scene-*.gif`, recorded from the live preview pages with Playwright and Chrome, then shrunk with ffmpeg) and a "Built on WSP MCP" section linking the wordpress.org plugin. The screenshots are already current.
   - **Find the stale parts** with `grep -n -i "glass\|aurora\|nebula\|pearl\|gradient\|eyebrow\|glow\|blob" README.md`.
   - **Cover:**
     - what the skill builds;

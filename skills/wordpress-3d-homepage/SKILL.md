@@ -1,6 +1,6 @@
 ---
 name: wordpress-3d-homepage
-description: Builds a premium interactive 3D homepage on a WordPress site through the WSP MCP connector, with a Three.js hero (liquid glass blob, particle wave or floating glass shapes), a glass design system, site header and footer, Yoast SEO and the front-page setting, using core blocks and free plugins in about a dozen tool calls. Use when someone wants a 3D, animated, modern or "wow" homepage or landing page on WordPress, or wants to edit or restyle a page built with WSP 3D Scenes.
+description: Builds an animated, editorial 3D homepage on a WordPress site through the WSP MCP connector: a Three.js card-ring hero, bold colour-block sections, follow.art-style scroll animations (stacking tilted sections, colour changes, stretching headlines, rising cards), site header and footer, Yoast SEO and the front-page setting, using core blocks and free plugins in about a dozen tool calls. Use when someone wants a 3D, animated, modern, editorial or "wow" homepage or landing page on WordPress, or wants to edit or restyle a page built with WSP 3D Scenes.
 license: MIT
 compatibility: Needs the free WSP MCP WordPress plugin (3.0.3 or later) connected with an administrator account, and WordPress 6.5 or later. The header, footer and page-template steps need a block theme such as Twenty Twenty-Five.
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 # WordPress 3D Homepage
 
-Builds a fast, accessible 3D homepage from **core blocks** plus the free **WSP 3D Scenes** plugin, which bundles Three.js and loads it only on pages that need it. Every action goes through the WSP MCP tools, whose names end in `wsp_…`.
+Builds a fast, accessible, editorial 3D homepage from **core blocks** plus the free **WSP 3D Scenes** plugin, which bundles Three.js and loads it only on pages that need it. Every action goes through the WSP MCP tools, whose names end in `wsp_…`.
 
 ## Token rules
 
@@ -26,8 +26,8 @@ Builds a fast, accessible 3D homepage from **core blocks** plus the free **WSP 3
 Ask in a single message, and offer the defaults so "use the defaults" is a valid answer:
 
 1. Brand name, what it does in one line, and who it's for.
-2. Hero scene: **blob** (liquid glass orb; default), **particles** (glowing wave field) or **shapes** (floating glass objects).
-3. Palette: **Nebula** (violet and cyan on dark; default), **Ember**, **Mint**, **Mono**, **Pearl** (light), or up to 3 brand hex colours.
+2. Hero scene: **ring** (cards orbit through the brand wordmark; default; card titles come from the brand's services), **blob**, **particles** or **shapes**.
+3. Palette: **Studio** (default), **Riso**, **Forest** or **Mono** from site-setup.md, or up to 4 brand hex colours mapped to `wsp-a` to `wsp-d`. Check that white or black text has enough contrast on each.
 4. Main button text and link (default "Get started", linking to the closing call-to-action section).
 5. Real proof to show, if any: numbers, testimonials (quote plus name), client or partner names. **Never invent these.** Leave a section out rather than make one up.
 6. One yes/no each (default yes): publish now, make it the homepage, restyle the whole site (colours, header, footer).
@@ -59,8 +59,9 @@ Choose **SLUG** in kebab-case, for example `home-3d`. `home` is often taken alre
 Put the sections together from `references/sections.md`, write the copy, then call:
 `wsp_create_page` with `{"title": "<Brand>", "slug": "SLUG", "status": "publish", "content": "<markup>"}` (use `"draft"` if publishing was declined).
 
-- Make every site distinct. Vary the scene, palette, hero side (`wsp3d-right` or `wsp3d-left`, or `wsp3d-center` for particles), the section mix and order, and the section backgrounds (`is-style-wsp3d-gridlines` or `is-style-wsp3d-aurora`).
-- Copy should be specific and focused on benefits. Limits: H1 8 words or fewer, lead paragraph 30 words or fewer, card text 20 words or fewer. Write `&amp;` for `&`, and never use `<` or `>` in copy.
+- Make every site distinct. Vary the scene and palette, the section mix and order, which colour each section uses (neighbouring sections must differ), the doodles and the hero copy.
+- Scroll animations switch on by themselves on pages that use the 3D template, with no extra markup.
+- Copy should be specific and focused on benefits. Limits: wordmark 1 to 3 short words (it is fitted to one line), lead 20 words or fewer, card titles 4 words or fewer, statement one or two sentences. Write `&amp;` for `&`, and never use `<` or `>` in copy.
 - Check the `url` in the result. If WordPress changed the slug (for example to `home-3d-2`), repeat 4a for the real slug.
 
 ## Step 6: Go live (2 or 3 calls)
@@ -84,6 +85,5 @@ Give the URL, the scene and palette used, and what changed across the site. Say 
 
 - Take IDs and class names from the AGENTS.md notes.
 - **Text or section edits:** `wsp_get_post` with the ID, edit the markup, then `wsp_update_page` with `{"id": ID, "content": "<full markup>"}`.
-- **Swap the scene:** change `is-style-wsp3d-blob` to `-particles` or `-shapes`. For particles, use `wsp3d-center` with a centered hero copy group.
+- **Swap the scene:** change the hero group's style to `is-style-wsp3d-ring`, `-blob`, `-particles` or `-shapes`. The ring's card titles live in the hidden `wsp3d-ring-labels` paragraph.
 - **Recolour the whole site:** one `wsp_update_global_styles` call with a new palette.
-- **Change the scene's speed or density:** add `wsp3d-calm` or `wsp3d-energetic`, and `wsp3d-sparse` or `wsp3d-dense`, to the hero group's classes.
